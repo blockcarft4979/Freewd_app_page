@@ -3,9 +3,9 @@
   "data": {
     "notification": {
       "is_show_notification":true,
-      "id": 24,
-      "title": "Freewd 社区更新维护",
-      "msg": "为了进一步保障用户隐私安全，Freewd 社区将进行一次为期2天左右的更新，期间将会出现无法使用的情况，请大家谅解\n官方 QQ 群：1104207891",
+      "id": 25,
+      "title": "Freewd 社区 v3.17.0 重大版本更新",
+      "msg": "此版本重构了部分后端，保障了用户隐私安全，请尽快更新，v3.17.0版本以下的 App 目前已无法正常使用！\n下载链接：https://apk.freewd.top/apk/latest.apk/\n官方 QQ 群：1104207891",
       "image_url": "https://shp.qpic.cn/collector/2216368705/d877a980-2278-4042-ad41-8aafee0b02be/0"
     },
     "zone": [
