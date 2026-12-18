@@ -2,10 +2,10 @@
   "status": "success",
   "data": {
     "notification": {
-      "is_show_notification":false,
-      "id": 23,
-      "title": "Freewd 社区 v3.13.2 版本更新",
-      "msg": "优化登录注册 UI\n个人中心新增修改密码功能\n修复登录界面密码错误无法 SnackBar 无法显示原因的 bug\n修正部分翻译\n更多更新内容请查看：https://github.com/blockcarft4979/Freewd/compare/v3.13.1...v3.13.2\n下载链接：https://apk.freewd.top/apk/latest.apk",
+      "is_show_notification":true,
+      "id": 24,
+      "title": "Freewd 社区更新维护",
+      "msg": "为了进一步保障用户隐私安全，Freewd 社区将进行一次为期2天左右的更新，期间将会出现无法使用的情况，请大家谅解\n官方 QQ 群：1104207891",
       "image_url": "https://shp.qpic.cn/collector/2216368705/d877a980-2278-4042-ad41-8aafee0b02be/0"
     },
     "zone": [
