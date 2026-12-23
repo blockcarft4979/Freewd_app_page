@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Freewd 社区帮助中心：忘记密码、无法登录、匿名帖积分规则、问题反馈渠道，以及关于 MC 联机与模组下载传言的官方说明。">
+    <meta name="description" content="Freewd 社区帮助中心：忘记密码、无法登录、匿名帖积分规则、Freewd UID 说明、问题反馈渠道，以及关于 MC 联机与模组下载传言的官方说明。">
     <title>Freewd 社区 - 帮助中心</title>
     <link rel="icon" href="/img/freewd_community_icon.png" />
     <link rel="apple-touch-icon" href="/img/freewd_community_icon.png" />
+    <script>document.documentElement.classList.add('js');</script>
     <style>
         :root {
             --text-color: #333;
@@ -15,6 +16,7 @@
             --heading-color: #111;
             --muted-color: #666;
             --table-bg: #f9f9f9;
+            --accent: #0066cc;
         }
         @media (prefers-color-scheme: dark) {
             :root {
@@ -24,6 +26,7 @@
                 --heading-color: #fff;
                 --muted-color: #aaa;
                 --table-bg: #2a2a2a;
+                --accent: #4da3ff;
             }
             body { background-color: var(--bg-color); color: var(--text-color); }
             table th { background-color: var(--table-bg); }
@@ -47,7 +50,7 @@
         ul, ol { padding-left: 20px; margin: 0.8em 0; }
         li { margin-bottom: 0.5em; }
         strong { color: var(--heading-color); }
-        a { color: #0066cc; text-decoration: none; }
+        a { color: var(--accent); text-decoration: none; }
         a:hover { text-decoration: underline; }
         hr { border: 0; border-top: 1px solid var(--border-color); margin: 3em 0; }
         table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-size: 0.95em; }
@@ -61,6 +64,138 @@
             font-size: 0.9em;
         }
         .footer { margin-top: 4em; padding-top: 1.5em; border-top: 1px solid var(--border-color); font-size: 0.9em; color: var(--muted-color); text-align: left; }
+
+        /* ===== 搜索框 ===== */
+        .search-bar { margin: 1.6em 0 0.5em; }
+        .search-field { position: relative; }
+        .search-field input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px 14px 11px 40px;
+            font: inherit;
+            font-size: 0.95em;
+            color: var(--text-color);
+            background: var(--table-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+        }
+        .search-field input::placeholder { color: var(--muted-color); }
+        .search-field input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+        }
+        .search-field svg {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            width: 17px;
+            height: 17px;
+            transform: translateY(-50%);
+            fill: var(--muted-color);
+            pointer-events: none;
+        }
+        .search-status {
+            margin: 0.6em 0 0;
+            font-size: 0.9em;
+            color: var(--muted-color);
+        }
+        [hidden] { display: none !important; }
+
+        /* ===== 导言块 ===== */
+        .intro-block {
+            padding-bottom: 1.5em;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .intro-block > h2:first-child { margin-top: 1.5em; }
+
+        /* ===== 可折叠问答 ===== */
+        .faq-item { border-bottom: 1px solid var(--border-color); }
+        .faq-item:last-of-type { border-bottom: 0; }
+
+        .faq-heading {
+            margin: 0;
+            padding: 0;
+            border-bottom: 0;
+            font-size: 1.12em;
+            color: var(--heading-color);
+        }
+        .faq-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            width: 100%;
+            padding: 16px 0;
+            margin: 0;
+            background: transparent;
+            border: 0;
+            font: inherit;
+            font-weight: 600;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .faq-toggle:hover .faq-title { text-decoration: underline; }
+        .faq-toggle:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+        .faq-title { flex: 1 1 auto; }
+
+        .faq-icon {
+            position: relative;
+            flex: 0 0 auto;
+            width: 18px;
+            height: 18px;
+            display: none;
+        }
+        .js .faq-icon { display: block; }
+        .faq-icon::before,
+        .faq-icon::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            background: var(--muted-color);
+            border-radius: 2px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .faq-icon::before {
+            width: 14px;
+            height: 2px;
+            transform: translate(-50%, -50%);
+        }
+        .faq-icon::after {
+            width: 2px;
+            height: 14px;
+            transform: translate(-50%, -50%);
+        }
+        .faq-item.open .faq-icon::after {
+            transform: translate(-50%, -50%) scaleY(0);
+        }
+
+        .faq-panel {
+            display: grid;
+            grid-template-rows: 1fr;
+            transition: grid-template-rows 0.25s ease;
+        }
+        .js .faq-panel { grid-template-rows: 0fr; }
+        .js .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+
+        .faq-panel-inner {
+            min-height: 0;
+            overflow: hidden;
+        }
+        .faq-panel-inner > *:first-child { margin-top: 0; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .faq-panel,
+            .faq-icon::before,
+            .faq-icon::after { transition: none; }
+        }
     </style>
 </head>
 <body>
@@ -68,64 +203,178 @@
     <main id="help-root">
 
         <h1>Freewd 社区帮助中心</h1>
-        <p><strong>最后更新日期：2026年12月5日</strong></p>
+        <p><strong>最后更新日期：2026年12月24日</strong></p>
 
-        <h2>导言</h2>
-        <p>欢迎使用 Freewd 社区帮助中心！</p>
-        <p>Freewd 社区（以下简称“本社区”或“我们”）是一个由个人（高中生）出于兴趣爱好运营的、《我的世界》玩家公益交流平台。本社区与 Mojang Studios 及微软公司无任何直接关联。</p>
-        <p><strong>特别提醒：</strong>本社区<strong>不提供任何 MC 联机或模组下载功能</strong>。网上宣称具备这些功能的“第三方下载站”信息均由 AI 虚构，请勿相信。一切以 <a href="https://community.freewd.top" target="_blank" rel="noopener noreferrer">Freewd 社区官网</a> 信息为准。</p>
+        <!-- 搜索 -->
+        <div class="search-bar">
+            <div class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="search" id="faq-search" autocomplete="off" aria-label="搜索帮助内容" placeholder="搜索问题，例如：密码、UID、积分、联机…">
+            </div>
+            <p id="search-status" class="search-status" role="status" aria-live="polite" hidden></p>
+        </div>
 
-        <hr>
+        <!-- 导言（不折叠，参与搜索过滤） -->
+        <section class="intro-block" data-faq>
+            <h2>导言</h2>
+            <p>欢迎使用 Freewd 社区帮助中心！</p>
+            <p>Freewd 社区（以下简称“本社区”或“我们”）是一个由个人（高中生）出于兴趣爱好运营的、《我的世界》玩家公益交流平台。本社区与 Mojang Studios 及微软公司无任何直接关联。</p>
+            <p><strong>特别提醒：</strong>本社区<strong>不提供任何 MC 联机或模组下载功能</strong>。网上宣称具备这些功能的“第三方下载站”信息均由 AI 虚构，请勿相信。一切以 <a href="https://community.freewd.top" target="_blank" rel="noopener noreferrer">Freewd 社区官网</a> 信息为准。</p>
+        </section>
 
-        <h2>一、忘记密码了怎么办？</h2>
-        <!-- 原始文案此处不完整，以下为合理补充，请运营者根据实际功能确认 -->
-        <p>你可以在 <strong>3.13.0 版本及以上的 APP</strong> 的登录页中，通过“忘记密码”功能找回密码。如果当前版本较低，请点击此处<a href="https://apk.freewd.top/apk/latest.apk" target="_blank" rel="noopener noreferrer">下载最新版</a>。</p>
+        <!-- 一 -->
+        <section class="faq-item" data-faq>
+            <h2 class="faq-heading">
+                <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-panel-1">
+                    <span class="faq-title">一、忘记密码了怎么办？</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-1">
+                <div class="faq-panel-inner">
+                    <p>你可以在 <strong>3.13.0 版本及以上的 APP</strong> 的登录页中，通过“忘记密码”功能找回密码。如果当前版本较低，请点击此处<a href="https://apk.freewd.top/apk/latest.apk" target="_blank" rel="noopener noreferrer">下载最新版</a>。</p>
+                </div>
+            </div>
+        </section>
 
-        <h2>二、无法登录怎么办？</h2>
-        <p>请按以下顺序排查：</p>
-        <ol>
-            <li>检查您的网络连接是否正常。</li>
-            <li>将社区更新至最新版。</li>
-            <li>可能是社区主机正在维护，请稍后再试。</li>
-            <li>如果您使用的是包名为 <code>com.freewd.bck</code> 的 APP，请前往官网 <a href="https://community.freewd.top" target="_blank" rel="noopener noreferrer">community.freewd.top</a> 更新 <strong>Freewd JetCompose 版</strong>。</li>
-        </ol>
+        <!-- 二 -->
+        <section class="faq-item" data-faq>
+            <h2 class="faq-heading">
+                <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-panel-2">
+                    <span class="faq-title">二、无法登录怎么办？</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-2">
+                <div class="faq-panel-inner">
+                    <p>请按以下顺序排查：</p>
+                    <ol>
+                        <li>检查您的网络连接是否正常。</li>
+                        <li>将社区更新至最新版。</li>
+                        <li>可能是社区主机正在维护，请稍后再试。</li>
+                        <li>如果您使用的是包名为 <code>com.freewd.bck</code> 的 APP，请前往官网 <a href="https://community.freewd.top" target="_blank" rel="noopener noreferrer">community.freewd.top</a> 更新 <strong>Freewd JetCompose 版</strong>。</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
 
-        <h2>三、发布匿名帖后我的积分怎么减少了？</h2>
-        <p>发布匿名帖需要消耗 <strong>20 积分</strong>，用于防止该功能被恶意使用（后续扣除积分的规则也会根据实际情况调整）。</p>
+        <!-- 三 -->
+        <section class="faq-item" data-faq>
+            <h2 class="faq-heading">
+                <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-panel-3">
+                    <span class="faq-title">三、发布匿名帖后我的积分怎么减少了？</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-3">
+                <div class="faq-panel-inner">
+                    <p>发布匿名帖需要消耗 <strong>20 积分</strong>，用于防止该功能被恶意使用（后续扣除积分的规则也会根据实际情况调整）。</p>
+                </div>
+            </div>
+        </section>
 
-        <h2>四、听说这个社区有 MC 联机、下载模组等功能，是真的么？</h2>
-        <p><strong>不是！</strong>我们只是一个社区，并没有相关的联机、下载模组等功能。这些所谓的“联机”“下载模组”功能都是第三方下载站使用 AI 虚构的，请勿相信，一切以 Freewd 社区官网信息为准。</p>
-        <p>不过我们有基岩版同名 Freewd 服务器，每年寒暑假开放，服务器官网：<a href="https://freewd.top" target="_blank" rel="noopener noreferrer">freewd.top</a>。</p>
+        <!-- 四 -->
+        <section class="faq-item" data-faq>
+            <h2 class="faq-heading">
+                <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-panel-4">
+                    <span class="faq-title">四、什么是 Freewd UID？</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-4">
+                <div class="faq-panel-inner">
+                    <p><strong>Freewd UID</strong> 是 Freewd 社区用户在注册时系统自动分配的<strong>唯一用户标识编号</strong>。每一位成功注册的用户都会拥有一个专属 UID，用于在社区内部进行身份识别和数据关联。</p>
+                    <p>Freewd UID 从 <strong>1000</strong> 开始，按注册时间顺序递增分配。也就是说，越早加入社区的用户，UID 数字通常越小。这不仅体现了注册顺序，也在一定程度上代表了用户在社区中的“资历”。</p>
 
-        <h2>五、有问题想反馈？</h2>
-        <p>欢迎通过以下任一渠道联系我们：</p>
-        <table>
-            <thead>
-                <tr>
-                    <th>渠道</th>
-                    <th>地址</th>
-                    <th>说明</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>GitHub Issue</td>
-                    <td><a href="https://github.com/blockcarft4979/Freewd" target="_blank" rel="noopener noreferrer">blockcarft4979/Freewd</a></td>
-                    <td>提交问题反馈</td>
-                </tr>
-                <tr>
-                    <td>QQ 群</td>
-                    <td>1104207891</td>
-                    <td>加入群聊交流</td>
-                </tr>
-            </tbody>
-        </table>
-        <p>运营者为一名高中生，可能无法立即回复，但会尽快处理。</p>
+                    <h3>UID 具有以下特点</h3>
+                    <ol>
+                        <li><strong>唯一性：</strong>每个 UID 只对应一个用户，不会重复。</li>
+                        <li><strong>稳定性：</strong>一旦分配，不会更改或重复使用。</li>
+                        <li><strong>内部标识：</strong>用于系统数据库关联、权限判断、数据统计等核心功能。</li>
+                        <li><strong>隐私友好：</strong>相比 QQ 等登录信息，UID 仅作为社区内部编号使用，更利于保护用户账号信息。</li>
+                    </ol>
 
-        <h2>六、其他说明</h2>
-        <p>本社区为个人非营利公益项目。如果您在使用过程中遇到任何问题，欢迎通过上述渠道反馈。更多官方信息请访问 <a href="https://community.freewd.top" target="_blank" rel="noopener noreferrer">community.freewd.top</a>。</p>
+                    <h3>未来，Freewd UID 还可能用于</h3>
+                    <ul>
+                        <li>生成个人主页链接</li>
+                        <li>展示注册顺序或资历标识</li>
+                        <li>参与社区活动编号识别</li>
+                        <li>管理系统权限分级</li>
+                    </ul>
 
-        <hr>
+                    <p>简单来说，<strong>Freewd UID 就是你在社区里的“数字身份牌”</strong>。它不会因为修改用户名或其他资料而改变，是你在 Freewd 世界中的长期身份编号。</p>
+                    <p><strong>欢迎来到 Freewd 社区，你的 UID，就是你故事的起点。</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 五 -->
+        <section class="faq-item" data-faq>
+            <h2 class="faq-heading">
+                <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-panel-5">
+                    <span class="faq-title">五、听说这个社区有 MC 联机、下载模组等功能，是真的么？</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-5">
+                <div class="faq-panel-inner">
+                    <p><strong>不是！</strong>我们只是一个社区，并没有相关的联机、下载模组等功能。这些所谓的“联机”“下载模组”功能都是第三方下载站使用 AI 虚构的，请勿相信，一切以 Freewd 社区官网信息为准。</p>
+                    <p>不过我们有基岩版同名 Freewd 服务器，每年寒暑假开放，服务器官网：<a href="https://freewd.top" target="_blank" rel="noopener noreferrer">freewd.top</a>。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 六 -->
+        <section class="faq-item" data-faq>
+            <h2 class="faq-heading">
+                <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-panel-6">
+                    <span class="faq-title">六、有问题想反馈？</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-6">
+                <div class="faq-panel-inner">
+                    <p>欢迎通过以下任一渠道联系我们：</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>渠道</th>
+                                <th>地址</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>GitHub Issue</td>
+                                <td><a href="https://github.com/blockcarft4979/Freewd" target="_blank" rel="noopener noreferrer">blockcarft4979/Freewd</a></td>
+                                <td>提交问题反馈</td>
+                            </tr>
+                            <tr>
+                                <td>QQ 群</td>
+                                <td>1104207891</td>
+                                <td>加入群聊交流</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>运营者为一名高中生，可能无法立即回复，但会尽快处理。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 七 -->
+        <section class="faq-item" data-faq>
+            <h2 class="faq-heading">
+                <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-panel-7">
+                    <span class="faq-title">七、其他说明</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-7">
+                <div class="faq-panel-inner">
+                    <p>本社区为个人非营利公益项目。如果您在使用过程中遇到任何问题，欢迎通过上述渠道反馈。更多官方信息请访问 <a href="https://community.freewd.top" target="_blank" rel="noopener noreferrer">community.freewd.top</a>。</p>
+                </div>
+            </div>
+        </section>
 
         <div class="footer">
             <p><strong>Freewd Studio</strong></p>
@@ -133,6 +382,72 @@
         </div>
 
     </main>
+
+    <!-- 搜索 + 折叠交互 -->
+    <script>
+    (function () {
+        'use strict';
+
+        var searchInput = document.getElementById('faq-search');
+        var statusEl = document.getElementById('search-status');
+        var blocks = Array.prototype.slice.call(document.querySelectorAll('[data-faq]'));
+
+        function setOpen(item, open) {
+            if (!item || !item.classList.contains('faq-item')) return;
+            item.classList.toggle('open', open);
+            var btn = item.querySelector('.faq-toggle');
+            if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        // 点击展开 / 收起
+        Array.prototype.forEach.call(document.querySelectorAll('.faq-toggle'), function (btn) {
+            btn.addEventListener('click', function () {
+                var item = btn.closest('.faq-item');
+                if (item) setOpen(item, !item.classList.contains('open'));
+            });
+        });
+
+        // 搜索过滤
+        function applyFilter() {
+            var raw = searchInput.value.trim();
+            var q = raw.toLowerCase();
+            var shown = 0;
+
+            blocks.forEach(function (block) {
+                var match = !q || block.textContent.toLowerCase().indexOf(q) !== -1;
+                block.hidden = !match;
+                if (match) {
+                    shown++;
+                    setOpen(block, !!q);   // 搜索时自动展开匹配项，清空后恢复折叠
+                } else {
+                    setOpen(block, false);
+                }
+            });
+
+            if (!q) {
+                statusEl.hidden = true;
+                statusEl.textContent = '';
+            } else if (shown === 0) {
+                statusEl.textContent = '未找到与“' + raw + '”相关的内容，换个关键词试试吧。';
+                statusEl.hidden = false;
+            } else {
+                statusEl.textContent = '找到 ' + shown + ' 条相关内容，已自动展开。';
+                statusEl.hidden = false;
+            }
+        }
+
+        searchInput.addEventListener('input', applyFilter);
+        searchInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                searchInput.value = '';
+                applyFilter();
+            }
+        });
+
+        // 初始状态：全部折叠
+        blocks.forEach(function (block) { setOpen(block, false); });
+    })();
+    </script>
 
     <!-- Cloudflare 访问分析（可选，与协议页保持一致） -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8779cc83874f49bb8ed5bab09ae31cb1","r":1,"spa":2}' crossorigin="anonymous"></script>
