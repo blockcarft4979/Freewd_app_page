@@ -4,8 +4,8 @@
     "notification": {
       "is_show_notification":true,
       "id": 25,
-      "title": "Freewd 社区 v3.17.0 重大版本更新",
-      "msg": "此版本重构了部分后端，保障了用户隐私安全，请尽快更新，v3.17.0版本以下的 App 目前已无法正常使用！\n下载链接：https://apk.freewd.top/apk/latest.apk/\n官方 QQ 群：1104207891",
+      "title": "Freewd 社区年度报告",
+      "msg": "我们已经为大家生成了 2026 年度报告，欢迎登录 https://bbs.freewd.top 点击通知查看！",
       "image_url": "https://shp.qpic.cn/collector/2216368705/d877a980-2278-4042-ad41-8aafee0b02be/0"
     },
     "zone": [
