@@ -6,14 +6,14 @@
   <title>Freewd 社区 · Compose 重构版</title>
 
   <!-- SEO / 分享 -->
-  <meta name="description" content="Freewd 社区 Compose 重构版 —— 基于 Jetpack Compose + Material 3 重构，单 Activity 架构，支持纯黑主题与多语言，由 BLOCKCARFT 个人开发与运营。" />
+  <meta name="description" content="Freewd 社区 Compose 重构版 —— 基于 Jetpack Compose + Material 3 重构的 Android 社区客户端，支持发帖互动、通知、搜索、用户主页、隐私设置与深链直达，由 BLOCKCARFT 个人开发与运营。" />
   <meta name="theme-color" content="#0a0a0e" />
   <link rel="icon" href="/img/freewd_community_icon.png" />
   <link rel="apple-touch-icon" href="/img/freewd_community_icon.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Freewd 社区 · Compose 重构版" />
-  <meta property="og:description" content="基于 Jetpack Compose + Material 3 重构，支持纯黑主题与多语言，由 BLOCKCARFT 个人开发与运营。" />
+  <meta property="og:description" content="基于 Jetpack Compose + Material 3 重构的 Android 社区客户端，支持发帖互动、隐私设置与深链直达，由 BLOCKCARFT 个人开发与运营。" />
   <meta property="og:image" content="https://community.freewd.top/img/freewd_community_icon.png" />
   <meta property="og:locale" content="zh_CN" />
   <meta name="twitter:card" content="summary" />
@@ -466,7 +466,7 @@
           <div class="card fade-in">
             <div class="icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7zm3.5-7c0 1.93-1.57 3.5-3.5 3.5S8.5 13.93 8.5 12s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5z" />
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
               </svg>
             </div>
             <h3 data-i18n="features.feed.title">社区信息流</h3>
@@ -476,7 +476,87 @@
           <div class="card fade-in">
             <div class="icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.post.title">发帖与编辑</h3>
+            <p data-i18n="features.post.desc">支持标题（选填）、正文、Markdown 渲染、图片上传与匿名发帖，发布后可随时编辑或删除。</p>
+          </div>
+
+          <div class="card fade-in">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18zM18 14H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.interact.title">评论与点赞</h3>
+            <p data-i18n="features.interact.desc">浏览帖子、点赞、评论或回复指定用户，支持删除自己的评论，与社区成员轻松互动。</p>
+          </div>
+
+          <div class="card fade-in">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.notify.title">通知系统</h3>
+            <p data-i18n="features.notify.desc">顶部铃铛显示未读数量，点赞、回复与系统通知集中展示，支持一键清空已读通知。</p>
+          </div>
+
+          <div class="card fade-in">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.profile.title">用户主页</h3>
+            <p data-i18n="features.profile.desc">以 Freewd UID 作为用户标识，查看头像、昵称、个性签名、加入时间、帖子数、获赞数与经验值。</p>
+          </div>
+
+          <div class="card fade-in">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.search.title">搜索</h3>
+            <p data-i18n="features.search.desc">支持按关键词搜索帖子，也可以按昵称、QQ 或 UID 查找用户，快速找到感兴趣的内容和人。</p>
+          </div>
+
+          <div class="card fade-in">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.privacy.title">隐私设置</h3>
+            <p data-i18n="features.privacy.desc">个人主页可设为公开或仅自己可见；帖子可选择公开、仅自己可见，或只展示指定时间之后发布的内容，可见范围由服务端严格校验。</p>
+          </div>
+
+          <div class="card fade-in">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.preview.title">全屏图片预览</h3>
+            <p data-i18n="features.preview.desc">点击 Feed 图片进入沉浸式全屏预览，支持双击缩放、双指缩放、拖动平移，自动隐藏状态栏与导航栏。</p>
+          </div>
+
+          <div class="card fade-in">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+              </svg>
+            </div>
+            <h3 data-i18n="features.theme.title">主题与多语言</h3>
+            <p data-i18n="features.theme.desc">支持 Material You 动态取色与纯黑主题，完美适配 OLED 屏幕；提供简体中文、繁体中文（台湾）、英语、日语、韩语。</p>
+          </div>
+
+          <div class="card fade-in">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
               </svg>
             </div>
             <h3 data-i18n="features.drawer.title">侧滑导航抽屉</h3>
@@ -486,11 +566,11 @@
           <div class="card fade-in">
             <div class="icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+                <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" />
               </svg>
             </div>
-            <h3 data-i18n="features.preview.title">全屏图片预览</h3>
-            <p data-i18n="features.preview.desc">点击 Feed 图片进入沉浸式全屏预览，支持双击缩放、双指缩放、拖动平移，自动隐藏状态栏与导航栏。</p>
+            <h3 data-i18n="features.deeplink.title">深链直达</h3>
+            <p data-i18n="features.deeplink.desc">点击 bbs.freewd.top 的帖子链接可直接在 App 内打开对应帖子，无论当前停留在哪个页面，返回即可回到原页面。</p>
           </div>
         </div>
       </div>
@@ -507,8 +587,8 @@
               </svg>
               <span data-i18n="version.title">最新版本亮点</span>
             </h2>
-            <p data-i18n-html="version.p1"><strong>v3.10.7</strong> 已在 GitHub 发布。新增<strong>纯黑主题</strong>，完美适配 OLED 屏幕，搭配 Material You 动态取色，丝滑又省电。</p>
-            <p style="color:#7a7a90; font-size:0.95rem;" data-i18n-html="version.p2">同时支持<strong>简体中文、繁体中文（台湾）、英语、日语、韩语</strong>多语言，正式走向国际。</p>
+            <p data-i18n-html="version.p1"><strong>v3.18.0</strong> 已在 GitHub 发布。新增<strong>隐私设置</strong>：个人主页可设为公开或仅自己可见，帖子可设为公开、仅自己可见或只展示指定时间之后发布的内容。同时优化了<strong>深链跳转</strong>，点击帖子链接可直接打开对应帖子。</p>
+            <p style="color:#7a7a90; font-size:0.95rem;" data-i18n-html="version.p2">支持<strong>简体中文、繁体中文（台湾）、英语、日语、韩语</strong>多语言，并提供 Material You 动态取色与纯黑主题。</p>
           </div>
 
           <div class="col-card fade-in">
@@ -551,6 +631,32 @@
                 </svg>
                 <span data-i18n="stack.min">最低版本</span>
                 <span class="tag">Android 8.0</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#6b8cff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+                <span data-i18n="stack.target">目标版本</span>
+                <span class="tag">Android 16</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#6b8cff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <span data-i18n="stack.image">图片加载</span>
+                <span class="tag">Coil 3</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#6b8cff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span data-i18n="stack.net">网络</span>
+                <span class="tag">Retrofit + OkHttp</span>
               </li>
             </ul>
           </div>
